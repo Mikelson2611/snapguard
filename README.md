@@ -4,8 +4,9 @@
 
 Built for the Long Tail hackathon, Solana Mobile track (Seeker). Scaffolded with `npx solana-mobile@latest create` using the `expo-web3js-minimal` template, then rebuilt into a full app.
 
-- **APK:** [Download SnapGuard v1.0.0 (GitHub Release)](https://github.com/Mikelson2611/snapguard/releases/latest)
-- **Demo video:** see the release page
+- **APK:** [SnapGuard-v1.0.0.apk](https://github.com/Mikelson2611/snapguard/releases/download/v1.0.0/SnapGuard-v1.0.0.apk) (release build, arm64-v8a + x86_64) · [Release page](https://github.com/Mikelson2611/snapguard/releases/tag/v1.0.0)
+- **Fake Wallet for testing:** [fakewallet-v1-release.apk](https://github.com/Mikelson2611/snapguard/releases/download/v1.0.0/fakewallet-v1-release.apk)
+- **Demo video (2:56):** [SnapGuard-demo.mp4](https://github.com/Mikelson2611/snapguard/releases/download/v1.0.0/SnapGuard-demo.mp4). Recorded on a software-emulated Android emulator (no GPU/KVM) with the Fake Wallet; idle loading waits are trimmed.
 - **CoinGecko proxy:** https://snapguard-proxy.carlosvaldezfamilia.workers.dev
 
 | Risk check | Trending | Signed receipt (MWA) | Wallet |
