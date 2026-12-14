@@ -1,4 +1,5 @@
-import { createContext, ReactNode, useMemo, useState } from 'react'
+import { createContext, ReactNode, useEffect, useMemo, useState } from 'react'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 import { AppConfig } from '@/constants/app-config'
 import { SolanaCluster } from '@wallet-ui/react-native-web3js'
 
@@ -7,33 +8,33 @@ export interface NetworkProviderContextValue {
   networks: SolanaCluster[]
   selectedNetwork: SolanaCluster
   setSelectedNetwork: (network: SolanaCluster) => void
+  isMainnet: boolean
 }
 
 export const NetworkProviderContext = createContext<NetworkProviderContextValue>({} as NetworkProviderContextValue)
+const KEY = 'snapguard:network'
 
 export function NetworkProvider({ children }: { children: ReactNode }) {
-  const [selectedNetwork, setSelectedNetwork] = useState<SolanaCluster>(AppConfig.networks[0])
+  const [selectedNetwork, setSelected] = useState<SolanaCluster>(AppConfig.networks[0])
+  useEffect(() => {
+    AsyncStorage.getItem(KEY).then((id) => {
+      const n = AppConfig.networks.find((x) => x.id === id)
+      if (n) setSelected(n)
+    })
+  }, [])
   const value: NetworkProviderContextValue = useMemo(
     () => ({
       selectedNetwork,
-      networks: [...AppConfig.networks].sort((a, b) => a.label.localeCompare(b.label)),
-      setSelectedNetwork: (network: SolanaCluster) => setSelectedNetwork(network),
-      getExplorerUrl: (path: string) => `https://explorer.solana.com/${path}${getExplorerUrlParam(selectedNetwork)}`,
+      isMainnet: selectedNetwork.id === 'solana:mainnet',
+      networks: AppConfig.networks,
+      setSelectedNetwork: (network: SolanaCluster) => {
+        setSelected(network)
+        void AsyncStorage.setItem(KEY, network.id)
+      },
+      getExplorerUrl: (path: string) =>
+        'https://explorer.solana.com/' + path + (selectedNetwork.id === 'solana:devnet' ? '?cluster=devnet' : ''),
     }),
-    [selectedNetwork, setSelectedNetwork],
+    [selectedNetwork],
   )
   return <NetworkProviderContext.Provider value={value}>{children}</NetworkProviderContext.Provider>
-}
-
-function getExplorerUrlParam(network: SolanaCluster): string {
-  switch (network.id) {
-    case 'solana:devnet':
-      return `?cluster=devnet`
-    case 'solana:testnet':
-      return `?cluster=testnet`
-    case 'solana:localnet':
-      return `?cluster=custom&customUrl=${encodeURIComponent(network.url)}`
-    default:
-      return ''
-  }
 }

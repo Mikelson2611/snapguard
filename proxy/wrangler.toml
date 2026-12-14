@@ -1,0 +1,7 @@
+name = "snapguard-proxy"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+CG_BASE = "https://pro-api.coingecko.com/api/v3"
+# Secret (never committed): wrangler secret put COINGECKO_API_KEY
